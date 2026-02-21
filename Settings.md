@@ -1,5 +1,3 @@
-# Contents
-
 Table of contents:
 
 - [`MEDIA_FORMATSTR`](#media_formatstr)
