@@ -8,8 +8,8 @@ Table of contents:
 
 ### `MAX_ENTRIES_PROCESSING`
 
+* _Integer_: `0` - (zero) Disables the limit entirely. Higher numbers set the limit for how many items may be indexed.
 * The maximum number of videos to process while indexing a [`Source`](https://github.com/meeb/tubesync/blob/680913211370154b5de2ce52a8e34f81640ad4d2/tubesync/sync/models/source.py#L28-L33).
-The default value of zero (0) removes the limit entirely.
 
 |Added in | Fixed in |
 |---------|----------|
