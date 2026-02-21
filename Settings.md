@@ -2,6 +2,7 @@ Table of contents:
 
 - [`MAX_ENTRIES_PROCESSING`](#max_entries_processing)
 - [`MEDIA_FORMATSTR`](#media_formatstr)
+- [`SHRINK_NEW_MEDIA_METADATA`](#shrink_new_media_metadata)
 
 --------
 
@@ -23,5 +24,15 @@ The default value of zero (0) removes the limit entirely.
 |Added in | For issue|
 |---------|----------|
 | [#1392](../pull/1392) | [#1391](../issues/1391) |
+
+--------
+
+### `SHRINK_NEW_MEDIA_METADATA`
+
+* Filter out useless data included when metadata is retrieved. This is things such as expired URLs, etc.
+
+|Added in | For issue|
+|---------|----------|
+| [#612](../pull/612) | [#470](../issues/470) |
 
 --------
