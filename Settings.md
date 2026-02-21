@@ -1,4 +1,4 @@
-# Settings
+# Contents
 
 Table of contents:
 
