@@ -29,7 +29,9 @@ The default value of zero (0) removes the limit entirely.
 
 ### `SHRINK_NEW_MEDIA_METADATA`
 
+* _Boolean_: `True` - will enable using the filter function.
 * Filter out useless data included when metadata is retrieved. This is things such as expired URLs, etc.
+* This setting affects newly indexed media only.
 
 |Added in | For issue|
 |---------|----------|
