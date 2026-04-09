@@ -32,8 +32,8 @@ Both `HTTP_USER` and `HTTP_PASS` must be set to enable basic authentication.
 | Name | Description | Default | Example |
 |------|-------------|---------|---------|
 | `GUNICORN_WORKERS` | Number of gunicorn (web request) workers to spawn | `2` | `3` |
-| `LISTEN_HOST` | IP address for gunicorn to listen on | `0.0.0.0` | `127.0.0.1` |
-| `LISTEN_PORT` | Port number for gunicorn to listen on | `4848` | `8080` |
+| `LISTEN_HOST` | IP address for `gunicorn` to listen on | `0.0.0.0` | `127.0.0.1` |
+| `LISTEN_PORT` | Port number for `gunicorn` to listen on | `4848` | `8080` |
 | `TUBESYNC_HOSTS` | Django's `ALLOWED_HOSTS`, comma-separated | `*` | `tubesync.example.com,otherhost.com` |
 
 ## Database
