@@ -1,3 +1,5 @@
+# YouTube Proof-of-Origin Tokens
+
 ## General information about tokens
 
 - https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide
@@ -5,7 +7,7 @@
 ## YouTube Proof-of-Origin Token plugin
 
 To generate tokens TubeSync is using a plugin for `yt-dlp` from:
-* https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.1/plugin/yt_dlp_plugins/extractor/
+- https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.1/plugin/yt_dlp_plugins/extractor/
 
 #### Addition of plugin support
 
@@ -15,7 +17,7 @@ Support for using the plugin was added in: https://github.com/meeb/tubesync/pull
 
 This plugin communicates with a web service to retrieve tokens, for which it uses a default URL of: `http://127.0.0.1:4416`
 
-Because for TubeSync `openresty` is what most users will connect to with their web browser, the [configuration](../config/root/etc/nginx/token_server.conf) to listen on port `4416` has been added.
+Because for TubeSync `openresty` is what most users will connect to with their web browser, the [configuration](../blob/main/config/root/etc/nginx/token_server.conf) to listen on port `4416` has been added.
 
 If you are using another web server instead, you should configure similar proxying of the requests, or configure a different URL for the plugin to use.
 
@@ -65,9 +67,9 @@ $ export TUBESYNC_POT_IPADDR
 > Don't forget to add `-e TUBESYNC_POT_IPADDR -e TUBESYNC_POT_PORT` to the `docker run` command that you are using with `TubeSync` as well.
 
 > [!TIP]
-> Setting `TUBESYNC_POT_HTTPS` to `True` will connect using `https://`[^1] instead of `http://`.
-
-[^1]: Setting up valid certificates for the web service is outside the scope of this guide.
+> Setting `TUBESYNC_POT_HTTPS` to `True` will connect using `https://`¹ instead of `http://`.
+> 
+> ¹: Setting up valid certificates for the web service is outside the scope of this guide.
 
 #### Using the `--link` flag with `docker run`
 
@@ -97,8 +99,8 @@ When it is not configured, the same `/ping` request receives a HTTP 502 error.
 #### More information about the web service the plugin uses
 
 Server:
-* [Dockerfile](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/master/server/Dockerfile)
-* [main](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/master/server/src/main.ts)
+- [Dockerfile](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/master/server/Dockerfile)
+- [main](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/master/server/src/main.ts)
 
 
 #### All of the environment variables available
