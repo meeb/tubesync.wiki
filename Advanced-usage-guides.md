@@ -11,3 +11,4 @@ and less common features:
 - [YouTube Proof-of-Origin Tokens](https://github.com/meeb/tubesync/wiki/YouTube-Proof%E2%80%90of%E2%80%90Origin-Tokens#youtube-proof-of-origin-tokens)
 - [Using cookies](https://github.com/meeb/tubesync/wiki/Using-cookies#using-cookies)
 - [Reset metadata](https://github.com/meeb/tubesync/wiki/Reset-metadata#reset-metadata)
+- [Writing Custom Filters](https://github.com/meeb/tubesync/wiki/Writing-Custom-Filters#writing-custom-filters)
