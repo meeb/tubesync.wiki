@@ -1,4 +1,4 @@
-# TubeSync
+# Using PostgreSQL, MySQL or MariaDB as database backends
 
 ## Advanced usage guide - using other database backends
 
@@ -80,11 +80,11 @@ $ xzcat /tmp/tubesync-database-backup.jsonl.xz | \
 
 As detailed in the Django documentation:
 
-* https://docs.djangoproject.com/en/5.2/ref/django-admin/#dumpdata
+* https://docs.djangoproject.com/en/6.0/ref/django-admin/#dumpdata
 
 and:
 
-* https://docs.djangoproject.com/en/5.2/ref/django-admin/#loaddata
+* https://docs.djangoproject.com/en/6.0/ref/django-admin/#loaddata
 
 Further instructions are beyond the scope of TubeSync documenation and you should refer
 to Django documentation for more details.
