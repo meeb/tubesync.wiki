@@ -1,4 +1,4 @@
-# TubeSync
+# Sync or create missing metadata files
 
 ## Advanced usage guide - creating missing metadata
 
