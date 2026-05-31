@@ -1,4 +1,5 @@
 # Advanced usage guides
 
 - [Using Plex](https://github.com/meeb/tubesync/wiki/Using-Plex#using-plex)
+- [Import existing media into TubeSync](https://github.com/meeb/tubesync/wiki/Import-existing-media-into-TubeSync#import-existing-media-into-tubesync)
 - [YouTube Proof-of-Origin Tokens](https://github.com/meeb/tubesync/wiki/YouTube-Proof%E2%80%90of%E2%80%90Origin-Tokens#youtube-proof-of-origin-tokens)
