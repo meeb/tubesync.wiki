@@ -1,4 +1,4 @@
-# TubeSync
+# Reset metadata
 
 ## Advanced usage guide - reset media metadata from the command line
 
