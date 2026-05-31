@@ -1,4 +1,4 @@
-# TubeSync
+# Using cookies
 
 ## Advanced usage guide - using exported cookies
 
