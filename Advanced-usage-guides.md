@@ -6,3 +6,4 @@
 - [Reset tasks from the command line](https://github.com/meeb/tubesync/wiki/Reset-tasks-from-the-command-line#reset-tasks-from-the-command-line)
 - [Using PostgreSQL, MySQL or MariaDB as database backends](https://github.com/meeb/tubesync/wiki/Using-PostgreSQL,-MySQL-or-MariaDB-as-database-backends#using-postgresql-mysql-or-mariadb-as-database-backends)
 - [YouTube Proof-of-Origin Tokens](https://github.com/meeb/tubesync/wiki/YouTube-Proof%E2%80%90of%E2%80%90Origin-Tokens#youtube-proof-of-origin-tokens)
+- [Using cookies](https://github.com/meeb/tubesync/wiki/Using-cookies#using-cookies)
