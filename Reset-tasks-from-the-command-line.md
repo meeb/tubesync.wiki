@@ -1,4 +1,4 @@
-# TubeSync
+# Reset tasks from the command line
 
 ## Advanced usage guide - reset tasks from the command line
 
