@@ -1,4 +1,4 @@
-# TubeSync
+# Import existing media into TubeSync
 
 ## Advanced usage guide - importing existing media
 
