@@ -1,5 +1,8 @@
 # Advanced usage guides
 
+Once you're happy using TubeSync there are some advanced usage guides for more complex
+and less common features:
+
 - [Using Plex](https://github.com/meeb/tubesync/wiki/Using-Plex#using-plex)
 - [Import existing media into TubeSync](https://github.com/meeb/tubesync/wiki/Import-existing-media-into-TubeSync#import-existing-media-into-tubesync)
 - [Sync or create missing metadata files](https://github.com/meeb/tubesync/wiki/Sync-or-create-missing-metadata-files#sync-or-create-missing-metadata-files)
