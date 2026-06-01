@@ -49,6 +49,7 @@ Notable libraries and software used:
  * [Django Huey](https://github.com/gaiacoop/django-huey)
  * [Huey](https://github.com/coleifer/huey)
  * [django-sass](https://github.com/coderedcorp/django-sass/)
+ * [hat-syslog](https://github.com/hat-open/hat-syslog)
  * The container bundles with `s6-init` and `openresty`
 
 See the [Pipfile](//github.com/meeb/tubesync/blob/main/Pipfile) for a full list.
