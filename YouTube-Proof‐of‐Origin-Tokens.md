@@ -1,4 +1,4 @@
-# YouTube Proof-of-Origin Tokens
+# YouTube Proof-of-Origin Tokens (Older version)
 
 ## General information about tokens
 
@@ -113,7 +113,7 @@ Added environment variables:
 
 --------
 
-# YouTube Proof-of-Origin Tokens (POT)
+# YouTube Proof-of-Origin Tokens
 
 ## General information about tokens
 
