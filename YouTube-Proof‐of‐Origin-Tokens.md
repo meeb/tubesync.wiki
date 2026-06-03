@@ -111,3 +111,34 @@ Added environment variables:
 - TUBESYNC_POT_PORT
 - TUBESYNC_POT_HTTPS (use https:// when set)
 
+--------
+
+> [!TIP]
+> Start the server inside an already running container with:
+>
+> ```sh
+> /command/s6-rc start bgutil-ytdlp-pot-provider
+> ```
+
+Using `deno` for node compatibility, we can run the POT web service inside the container.
+
+This adds hundreds of megabytes (~240 MB) in extra storage, so I don't want to bundle it for everyone.
+
+The end goal is, that anyone who wants this configuration, would only need to add one file to the user bundle.
+
+```sh
+$ touch "${HOME}/empty"
+```
+
+Add the following to your `docker run` arguments:
+
+`-v "${HOME}/empty:/etc/s6-overlay/s6-rc.d/user/contents.d/bgutil-ytdlp-pot-provider:ro"`
+
+This is likely a win in the common case where you only have one TubeSync container.
+
+It also plays nicely for anyone who wants to modify the `Dockerfile` so that the extra files can live in the image once instead of the overlay of each container.
+
+On the other hand, if you have a pool of `bgutil-ytdlp-pot-provider` containers that all your TubeSync containers access over HTTP, then it is wasted space in the image with no benefit.
+
+<img width="1080" height="1792" alt="Screenshot_20251227-132420" src="https://github.com/user-attachments/assets/5941656f-4a07-4fad-ab03-0bfc3a15734e" />
+
