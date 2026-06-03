@@ -327,7 +327,7 @@ no_proxy='127.0.0.1' curl 'http://127.0.0.1:4416/ping' ; printf -- '\n' ;
 *   [Provider Dockerfile Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/1.3.1/server/Dockerfile)
 *   [Provider Application Entrypoint](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/1.3.1/server/src/main.ts)
 *   [Provider Plugin Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.1/plugin/yt_dlp_plugins/extractor/)
-*   [TubeSync Nginx Configuration File](https://github.com/meeb/tubesync/blob/main/config/root/etc/nginx/token_server.conf)
+*   [TubeSync Nginx Configuration File](../blob/v0.18.1/config/root/etc/nginx/token_server.conf)
 
 ### Service Architecture
 
