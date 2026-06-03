@@ -292,7 +292,7 @@ The bundled configuration listens on port `4416` and acts as a dynamic reverse p
 1. **Fallback / Failure Recovery**: If a previous connection attempt failed, the balancer limits retry loops by forcing a configuration fallback straight to the default internal loopback (`127.0.0.1:4406`).
 2. **Legacy Linking (`POTServer`)**: If present via a container link, it routes traffic to that linked container's address and port.
 3. **Explicit Environment Keys**: Evaluates `TUBESYNC_POT_IPADDR` and `TUBESYNC_POT_PORT`. If provided, traffic is proxied to this explicit external address. It will also switch to `https` if `TUBESYNC_POT_HTTPS` evaluates to true.
-4. **Absolute Default**: If no environment overrides or container link aliases exist, the configuration falls back to targeting `127.0.0.1:4406` (the default port for the [Embedded Container Service]).
+4. **Absolute Default**: If no environment overrides or container link aliases exist, the configuration falls back to targeting `127.0.0.1:4406` (the default port for the [Embedded Container Service](#method-2-embedded-container-service)).
 
 ### Testing the Connection
 Execute a connection test directly from **inside** your TubeSync container using the `/ping` endpoint.
