@@ -66,7 +66,7 @@ See [Using PostgreSQL, MySQL or MariaDB](//github.com/meeb/tubesync/blob/main/do
 | `TUBESYNC_SHRINK_NEW` | Filter unneeded information from newly retrieved metadata | `False` | `True` |
 | `TUBESYNC_SHRINK_OLD` | Filter unneeded information from metadata loaded from the database | `False` | `True` |
 
-## Debugging
+## Logging
 
 | Name | Description | Default | Example |
 |------|-------------|---------|---------|
