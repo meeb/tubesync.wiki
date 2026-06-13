@@ -42,7 +42,7 @@ Both `HTTP_USER` and `HTTP_PASS` must be set to enable basic authentication.
 |------|-------------|---------|---------|
 | `DATABASE_CONNECTION` | External database connection string | *(SQLite)* | `postgresql://user:pass@host:port/database` |
 
-See [Using PostgreSQL, MySQL or MariaDB](//github.com/meeb/tubesync/blob/main/docs/other-database-backends.md) for details.
+See [Using PostgreSQL, MySQL or MariaDB](https://github.com/meeb/tubesync/wiki/Using-PostgreSQL,-MySQL-or-MariaDB-as-database-backends#using-postgresql-mysql-or-mariadb-as-database-backends) for details.
 
 ## Downloads
 
