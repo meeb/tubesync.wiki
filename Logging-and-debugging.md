@@ -5,17 +5,20 @@ TubeSync outputs useful logs, errors and debugging information to the console.
 > [!TIP]
 > Even more detailed logs are displayed on the console when the environment variable [`TUBESYNC_DEBUG`](https://github.com/meeb/tubesync/wiki/Environment-Variables#logging) is set to `True`.
 
+> [!IMPORTANT]
+> `TubeSync` is only a stand-in for your actual container name or identifier. You should adjust this value, as needed, for your environment.
+
 You can view the console logs with:
 
 ```bash
-$ docker logs --follow tubesync
+$ docker logs --follow TubeSync
 ```
 
 To include logs with an issue report, please extract a file and attach it to the issue.
-The command below creates the `TubeSync.logs.txt` file with the logs from the console of the `tubesync` container instance:
+The command below creates the `TubeSync.logs.txt` file with the logs from the console of the `TubeSync` container instance:
 
 ```bash
-docker logs -t tubesync > TubeSync.logs.txt 2>&1
+docker logs -t TubeSync > TubeSync.logs.txt 2>&1
 ```
 
 > [!TIP]
@@ -31,7 +34,7 @@ Access to the historical and live logs is available from a web browser at: `http
 > [!NOTE]
 > Whichever value the [`TUBESYNC_DEBUG`](https://github.com/meeb/tubesync/wiki/Environment-Variables#logging) environment variable was set to, the more detailed logs will remain available from the `/web-logs/index.html` page.
 
-It is possible to copy the logs database (stored at `/config/state/hat/syslog.db` inside the container) or the web logs from a container instance (stored at `/run/app/log/messages` inside the container) using the [`docker container cp`](https://docs.docker.com/reference/cli/docker/container/cp/) command.
+It is possible to copy the logs database (stored at `/config/state/hat/syslog.db`) or the web logs (stored at `/run/app/log/messages`) from a container using the [`docker container cp`](https://docs.docker.com/reference/cli/docker/container/cp/) command.
 
 You can also create flat files from your current syslog database using the tools included inside the container (as of [`7f50278`](https://github.com/meeb/tubesync/commit/7f50278bd46c85d3cccfafdb36d6887620c30cbf)):
 
@@ -48,3 +51,5 @@ docker exec -t TubeSync /usr/bin/env \
     bash -c 'cat /downloads/cache/live-logs-*/exported/messages.log' | \
     less
 ```
+
+These exported logs typically include more information than is shown in the console logs.
