@@ -24,7 +24,7 @@ docker logs -t tubesync > TubeSync.logs.txt 2>&1
 ## hat-syslog
 
 > [!IMPORTANT]
-> Only available with `v0.18.0` and newer versions.
+> Only available with [`v0.18.0`](https://github.com/meeb/tubesync/releases/tag/v0.18.0) and newer versions.
 
 Access to the historical and live logs is available from a web browser at: `http://HOSTNAME_OR_IP:4848/web-logs/index.html`
 
