@@ -33,7 +33,7 @@ Access to the historical and live logs is available from a web browser at: `http
 
 It is possible to copy the logs database (stored at `/config/state/hat/syslog.db` inside the container) or the web logs from a container instance (stored at `/run/app/log/messages` inside the container) using the [`docker container cp`](https://docs.docker.com/reference/cli/docker/container/cp/) command.
 
-You can also create flat files from your current syslog database using the tools included inside the container (as of `7f50278bd46c85d3cccfafdb36d6887620c30cbf`):
+You can also create flat files from your current syslog database using the tools included inside the container (as of [`7f50278`](https://github.com/meeb/tubesync/commit/7f50278bd46c85d3cccfafdb36d6887620c30cbf)):
 
 ```sh
 docker exec -it TubeSync /usr/bin/env \
