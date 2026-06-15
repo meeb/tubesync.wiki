@@ -24,3 +24,24 @@ It is also possible to copy the logs database (stored at `/config/state/hat/sysl
 
 > [!TIP]
 > Log files are highly compressible. You can place any combination of these file into a `.zip` archive to save space and make them easier to attach to an issue.
+
+## hat-syslog
+
+> [!IMPORTANT]
+> Only available with `v0.18.0` and newer versions.
+
+You can also create flat files from your current syslog database using the tools included inside the container:
+
+```sh
+docker exec -it TubeSync /usr/bin/env \
+    bash -c 'python3 /app/hat-syslog_tool.py --export --out "$(mktemp -d /downloads/cache/live-logs-XXXXXXX)/exported" /config/state/hat/syslog.db'
+```
+
+After that export has completed, you can access the files any way that you prefer.
+
+Viewing those logs can be done with `less`:
+```sh
+docker exec -t TubeSync /usr/bin/env \
+    bash -c 'cat /downloads/cache/live-logs-*/exported/messages.log' | \
+    less
+```
