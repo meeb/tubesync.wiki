@@ -2,26 +2,28 @@
 
 ## Troubleshooting: Stuck Jobs and huey-net-limited Service Stoppage
 
-This page helps you diagnose and resolve situations where TubeSync background tasks—such as playlist syncing, metadata fetching, and video downloading—are scheduled but never process.
+This page helps you diagnose and resolve situations where TubeSync background tasks—such as channel/playlist indexing, metadata fetching, and video downloading—are pending but never enter a running state.
 
 ---
 
 ## Quick Summary
 
 ### Symptoms
-* Background jobs appear stuck in the dashboard queue indefinitely.
-* Scheduled jobs process briefly only after restarting the container, then freeze again.
-* Container logs show a graceful shutdown sequence (`Received SIGINT`) with no accompanying error messages or crashes.
+* Tasks appear stuck (in the `Scheduled` section) on the tasks page indefinitely.
+* Scheduled tasks process briefly only after restarting the container, then freeze again.
+* Container logs show a graceful shutdown sequence (`Received SIGINT`) with no accompanying error messages or other services stopping.
 
 ### Immediate Fix (Manual Override)
-If you cannot update the container immediately, run this command to force the background download queue back online:
+If you cannot update the container immediately, run this command to force the queue consumer service back online:
+
 ```sh
 docker exec -it TubeSync /command/s6-rc -e start huey-net-limited
 ```
-*Note: Because of how the safety system functions, this service will remain active and process your queue until the container is recreated or deleted.*
 
-### Permanent Fix (Zero-Downtime Safe Rolling Update)
-To apply the updated image layers cleanly without risking your configuration, pull the new image, stop the active instance with an unlimited timeout (to allow active `yt-dlp` download sessions or database changes to complete cleanly), and rename it to `TubeSync_previous`. You can then inspect its configurations, `create` the replacement container, `start` it, and use a shell loop to verify its health status before removing the backup.
+*Note: Because of how the safety system functions, this service will remain active and process your queue until the container is restarted.*
+
+### Permanent Fix
+To apply the updated image layers cleanly without risking your configuration, pull the new image, stop the active container instance with an unlimited timeout (to allow active `yt-dlp` tasks or database changes to complete cleanly), and rename it to `TubeSync_previous`. You can then inspect its configurations, `create` the replacement container, `start` it, and use a shell loop to verify its health status before removing the backup.
 
 ```sh
 # 1. Pull the newest image layers from the registry
@@ -48,7 +50,7 @@ docker start TubeSync
 
 # 7. Wait automatically until the container reports a healthy status
 echo "Waiting for TubeSync to pass health checks..."
-until [ "$(docker inspect --format='{{.State.Health.Status}}' TubeSync)" = "healthy" ]; do
+until [ "healthy" = "$(docker inspect --format='{{.State.Health.Status}}' TubeSync)" ]; do
     sleep 2
 done
 echo "Container is healthy!"
@@ -56,28 +58,34 @@ echo "Container is healthy!"
 # 8. Safely remove the previous backup instance now that the replacement is fully verified
 docker rm TubeSync_previous
 ```
-*(If you use Docker Compose, running `docker compose pull` followed by `docker compose up -d` handles this image swap, config matching, and healthy service transitions automatically without manual inspection steps.)*
+
+*(If you use Docker Compose, running `docker compose pull` followed by `docker compose up -d` handles this container swap and config matching automatically without manual inspection steps.)*
 
 ---
 
 ## Detailed Technical Overview
 
-TubeSync includes an automated health check mechanism designed to prevent outdated downloading tools from making repetitive, failing connections to external services. When an embedded `yt-dlp` version mismatch is detected against the latest available release upstream, the container safely pauses the `limited` task queue.
+### Why does this happen?
+This behavior is an intentional design choice. The purpose is to protect unattended containers from repeatedly attempting to use an embedded `yt-dlp` dependency that is outdated.
 
-### 1. Verifying the Queue State
-TubeSync relies on an internal process supervisor to manage its background services. You can inspect the exact runtime status of the network-limited queue consumer by running:
+When YouTube changes its layout or streaming signatures, outdated software may trigger download failures. Left unchecked, this automated looping behavior might lead to YouTube banning your IP address entirely. To safeguard your network infrastructure, TubeSync automatically stops the network-limited task queue consumer service when a version gap is identified.
+
+### Verifying the Queue Consumer Service State
+TubeSync relies on an internal process supervisor to manage its services. You can inspect the exact runtime status of the network-limited queue consumer service by running:
 
 ```sh
 docker exec -it TubeSync /command/s6-svstat /run/service/huey-net-limited
 ```
 
-If the safety system has paused your queue due to outdated `yt-dlp` binaries, the command output will reveal a clean exit status:
+If the safety system has paused your queue due to outdated `yt-dlp` files, the command output will reveal a clean exit status:
+
 ```text
 down (exitcode 0) 1027 seconds, ready 1027 seconds
 ```
+
 An exit code of `0` confirms the service did not crash due to an internal error, database failure, or file system permission issue. It was instructed to stop intentionally by the supervisor framework.
 
-### 2. Inspecting the Health Check Lock Files
+### Inspecting the Health Check State Files
 The automated update tracking occurs in the container's volatile shared memory. You can view these active state files using:
 
 ```sh
@@ -93,14 +101,14 @@ When an update condition is met, the directory will look similar to this:
 ```
 
 #### Understanding the Alphanumeric Suffix
-The random string appended to the filenames (e.g., `088c72e6`) is a unique session identifier. This suffix is dynamically generated based on your specific system boot parameters and container instance variables. **Expect this identifier to be completely different on your own deployment.**
+The hexadecimal string appended to the `v.` prefixed filenames (e.g., `088c72e6`) is a unique session identifier. This suffix is dynamically generated based on your specific system boot parameters and container instance variables. **Expect this identifier to be completely different on your own deployment.**
 
 #### How the Lock Operates
-* **`v.[ID].l`**: This is the lock file. The health check script only sends a shutdown command to the `huey-net-limited` consumer service **at the exact instant this file is created** after discovering a newer version of `yt-dlp` is available.
-* **The Override Window**: As long as this unique `.l` lock file remains in the directory, the health check script will not issue any additional shutdown commands. This architecture is intentional; it allows you to manually restart the service via the `/command/s6-rc` utility, and the queue will continue running and executing your `yt-dlp` downloads without being closed down again.
+* **`v.[ID].l`**: This is the lock file. The health check script only sends a stop command to the `huey-net-limited` consumer service **at the exact instant this file is created** after discovering a newer version of `yt-dlp` is available.
+* **The Override Window**: As long as this unique `.l` lock file remains in the directory, the health check script will not issue any additional stop commands. This architecture is intentional; it allows you to manually restart the service via the `/command/s6-rc` utility, and the queue will continue running and executing your tasks without being stopped again.
 
-### 3. Reviewing Process Trees
-To confirm that the task queue workers have successfully resumed operations after your manual override, you can audit all running processes inside the supervisor tree:
+### Reviewing Process Tree
+To confirm that the task queue workers have successfully resumed operations after your manual override, you can audit all running processes inside the process tree:
 
 ```sh
 docker exec -it TubeSync /command/s6-ps -H -l
