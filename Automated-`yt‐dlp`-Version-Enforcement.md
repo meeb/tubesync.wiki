@@ -1,4 +1,6 @@
-# Troubleshooting: Stuck Jobs and huey-net-limited Service Stoppage
+# Stopped Queue: huey_net_limited and Task will run immediately
+
+## Troubleshooting: Stuck Jobs and huey-net-limited Service Stoppage
 
 This page helps you diagnose and resolve situations where TubeSync background tasks—such as playlist syncing, metadata fetching, and video downloading—are scheduled but never process.
 
