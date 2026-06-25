@@ -5,7 +5,7 @@ tests, and contribute to TubeSync.
 
 ## Prerequisites
 
-- Python 3.10 or later (3.10, 3.11, 3.12, 3.13 are tested in CI)
+- Python 3.12 or later (3.12, 3.13, 3.14 are tested in CI)
 - [Pipenv](https://pipenv.pypa.io/) for dependency management
 - `ffmpeg` installed and available in your `$PATH`
 - `mysql_config` or `mariadb_config` if you need the MySQL/MariaDB driver
