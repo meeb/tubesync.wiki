@@ -53,3 +53,7 @@ docker exec -t TubeSync /usr/bin/env \
 ```
 
 These exported logs typically include more information than is shown in the console logs.
+
+### Cleanup of old files
+
+https://github.com/meeb/tubesync/issues/1541#issuecomment-5148630766
