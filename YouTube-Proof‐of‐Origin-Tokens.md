@@ -89,7 +89,7 @@ The web service provides a `/ping` endpoint.
 
 ```sh
 $ no_proxy='127.0.0.1' curl 'http://127.0.0.1:4416/ping' ; echo
-{"token_ttl_hours":6,"server_uptime":1633.034876421,"version":"0.8.4"}
+{"server_uptime":793.499503649,"version":"1.3.2"}
 ```
 
 If the `curl` command above works from inside the TubeSync container, then the web server configuration is proxying the requests as expected.
@@ -304,7 +304,7 @@ no_proxy='127.0.0.1' curl 'http://127.0.0.1:4416/ping' ; printf -- '\n' ;
 
 #### Expected Success Response
 ```json
-{"token_ttl_hours":6,"server_uptime":1633.034876421,"version":"0.8.4"}
+{"server_uptime":793.499503649,"version":"1.3.2"}
 ```
 *   **Error HTTP 502**: The Nginx proxy layer cannot reach the targeted background token server. Check that your container IP addresses match your network topology, or verify that your link alias is defined exactly as `POTServer`.
 
