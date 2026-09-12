@@ -7,7 +7,7 @@
 ## YouTube Proof-of-Origin Token plugin
 
 To generate tokens TubeSync is using a plugin for `yt-dlp` from:
-- https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.2/plugin/yt_dlp_plugins/extractor/
+- https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/2.0.0/plugin/yt_dlp_plugins/extractor/
 
 #### Addition of plugin support
 
@@ -37,14 +37,14 @@ If you are using another web server instead, you should configure similar proxyi
 
 #### Running the web service container the plugin communicates with
 
-Docker image: `brainicism/bgutil-ytdlp-pot-provider:1.3.2`
+Docker image: `brainicism/bgutil-ytdlp-pot-provider:2.0.0`
 
 ```sh
 $ docker run -d \
     --name bgutil-ytdlp-pot-service \
     -p 4416:4416 \
     --restart unless-stopped \
-    brainicism/bgutil-ytdlp-pot-provider:1.3.2
+    brainicism/bgutil-ytdlp-pot-provider:2.0.0
 ```
 
 #### Configure the plugin using environment variables
@@ -122,7 +122,7 @@ Added environment variables:
 ## YouTube Proof-of-Origin Token plugin
 
 To generate tokens TubeSync is using a plugin for `yt-dlp` from:
-- https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.2/plugin/yt_dlp_plugins/extractor/
+- https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/2.0.0/plugin/yt_dlp_plugins/extractor/
 
 #### Addition of plugin support
 
@@ -151,7 +151,7 @@ When deploying containers inside a unified docker compose file, you can leverage
 ```yaml
 services:
   bgutil-ytdlp-pot-service:
-    image: brainicism/bgutil-ytdlp-pot-provider:1.3.2
+    image: brainicism/bgutil-ytdlp-pot-provider:2.0.0
     ports:
       - "4416:4416"
     restart: unless-stopped
@@ -189,7 +189,7 @@ networks:
 
 services:
   bgutil-ytdlp-pot-service:
-    image: brainicism/bgutil-ytdlp-pot-provider:1.3.2
+    image: brainicism/bgutil-ytdlp-pot-provider:2.0.0
     ports:
       - "4416:4416"
     networks:
@@ -215,7 +215,7 @@ docker run -d \
     --name bgutil-ytdlp-pot-service \
     -p 4416:4416 \
     --restart unless-stopped \
-    brainicism/bgutil-ytdlp-pot-provider:1.3.2
+    brainicism/bgutil-ytdlp-pot-provider:2.0.0
 ```
 
 ### 2. Connect TubeSync via Docker Run
@@ -324,9 +324,9 @@ no_proxy='127.0.0.1' curl 'http://127.0.0.1:4416/ping' ; printf -- '\n' ;
 | `TUBESYNC_POT_HTTPS` | Uses `https://` if set to `True`. Requires additional configuration for certificates. |
 
 ### Source Repository Links
-*   [Provider Dockerfile Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/1.3.2/server/Dockerfile)
-*   [Provider Application Entrypoint](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/1.3.2/server/src/main.ts)
-*   [Provider Plugin Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.2/plugin/yt_dlp_plugins/extractor/)
+*   [Provider Dockerfile Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/2.0.0/server/Dockerfile)
+*   [Provider Application Entrypoint](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/2.0.0/server/src/main.ts)
+*   [Provider Plugin Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/2.0.0/plugin/yt_dlp_plugins/extractor/)
 *   [TubeSync Nginx Configuration File](../blob/v0.18.4/config/root/etc/nginx/token_server.conf)
 
 ### Service Architecture
