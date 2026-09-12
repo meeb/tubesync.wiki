@@ -17,7 +17,7 @@ Support for using the plugin was added in: https://github.com/meeb/tubesync/pull
 
 This plugin communicates with a web service to retrieve tokens, for which it uses a default URL of: `http://127.0.0.1:4416`
 
-Because for TubeSync `nginx` is what most users will connect to with their web browser, the [configuration](../blob/v0.18.3/config/root/etc/nginx/token_server.conf) to listen on port `4416` has been added.
+Because for TubeSync `nginx` is what most users will connect to with their web browser, the [configuration](../blob/v0.18.4/config/root/etc/nginx/token_server.conf) to listen on port `4416` has been added.
 
 If you are using another web server instead, you should configure similar proxying of the requests, or configure a different URL for the plugin to use.
 
@@ -327,7 +327,7 @@ no_proxy='127.0.0.1' curl 'http://127.0.0.1:4416/ping' ; printf -- '\n' ;
 *   [Provider Dockerfile Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/1.3.2/server/Dockerfile)
 *   [Provider Application Entrypoint](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/blob/1.3.2/server/src/main.ts)
 *   [Provider Plugin Source](https://github.com/Brainicism/bgutil-ytdlp-pot-provider/tree/1.3.2/plugin/yt_dlp_plugins/extractor/)
-*   [TubeSync Nginx Configuration File](../blob/v0.18.3/config/root/etc/nginx/token_server.conf)
+*   [TubeSync Nginx Configuration File](../blob/v0.18.4/config/root/etc/nginx/token_server.conf)
 
 ### Service Architecture
 
