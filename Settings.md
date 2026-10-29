@@ -10,7 +10,7 @@ Table of contents:
 
 ### `INDEXING_CLEANUP_UNAVAILABLE_POLICY`
 
-* _Character_: `'processed'` - or `'published'`. Case and surrounding spaces are ignored.
+* _String_: `'processed'` - or `'published'`. Case and surrounding spaces are ignored.
 * Decides which media counts as still available when indexing finishes. It only matters for a [`Source`](https://github.com/meeb/tubesync/blob/680913211370154b5de2ce52a8e34f81640ad4d2/tubesync/sync/models/source.py#L28-L33) with _delete removed media_ enabled, because only then is media that is no longer available deleted.
   * `'processed'`: only the media processed during this indexing counts. With [`MAX_ENTRIES_PROCESSING`](#max_entries_processing) set, media beyond the limit is treated as removed, even though it is still published. This is the earlier behaviour.
   * `'published'`: every item the source's index returns counts, including those beyond the limit. Only media that is no longer published is deleted.
