@@ -66,6 +66,12 @@ See [Using PostgreSQL, MySQL or MariaDB](https://github.com/meeb/tubesync/wiki/U
 | `TUBESYNC_SHRINK_NEW` | Filter unneeded information from newly retrieved metadata | `False` | `True` |
 | `TUBESYNC_SHRINK_OLD` | Filter unneeded information from metadata loaded from the database | `False` | `True` |
 
+## Packages
+
+| Name | Description | Default | Example |
+|------|-------------|---------|---------|
+| `TUBESYNC_DEBIAN_APT_UPGRADE` | Upgrade Debian packages using `apt-get`. | `False` | `True` |
+
 ## Logging
 
 | Name | Description | Default | Example |
