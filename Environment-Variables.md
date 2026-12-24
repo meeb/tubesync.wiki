@@ -20,6 +20,20 @@ a default container installation -- the defaults work out of the box.
 
 Both `HTTP_USER` and `HTTP_PASS` must be set to enable basic authentication.
 
+### OpenID Connect
+
+| Name | Description | Default | Example |
+|------|-------------|---------|---------|
+| `TUBESYNC_OIDC_ISSUER` | Issuer of the provider, exactly as it publishes it | *(disabled)* | `https://id.example.com` |
+| `TUBESYNC_OIDC_CLIENT_ID` | Client ID from the provider | *(disabled)* | `tubesync` |
+| `TUBESYNC_OIDC_CLIENT_SECRET` | Client secret from the provider | *(disabled)* | `some-long-secret` |
+| `TUBESYNC_OIDC_ALLOWED_SUBJECTS` | Only let these accounts in (`sub` claims, comma-separated) | *(everyone)* | `248289761001,some-other-subject` |
+| `TUBESYNC_OIDC_PUBLIC_URL` | Address of your TubeSync, if it is not detected correctly | *(detected)* | `https://tubesync.example.com` |
+| `TUBESYNC_OIDC_CA_FILE` | CA certificate (PEM), if the provider uses a private CA | *(none)* | `/config/oidc-ca.pem` |
+
+The first three must be set together to enable OpenID Connect. See
+[OpenID Connect](https://github.com/meeb/tubesync/wiki/OpenID-Connect) for details.
+
 ## Django
 
 | Name | Description | Default | Example |
